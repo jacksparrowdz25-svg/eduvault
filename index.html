@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>EduVault</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Message affiché tant que l'application n'a pas démarré -->
+  <p id="chargement" class="chargement">Chargement…</p>
+  <noscript><p class="chargement">JavaScript est nécessaire pour utiliser EduVault.</p></noscript>
+
+  <!-- ===================== ÉCRAN DE CONNEXION ===================== -->
+  <main id="ecran-connexion" class="connexion" hidden>
+    <form id="form-connexion" class="carte-connexion">
+      <div class="logo">📚</div>
+      <h1>EduVault</h1>
+      <p class="doux">Cours et TD en lecture seule</p>
+      <label>Adresse e-mail
+        <input id="champ-email" type="email" required autocomplete="username">
+      </label>
+      <label>Mot de passe
+        <input id="champ-mdp" type="password" required autocomplete="current-password">
+      </label>
+      <p id="erreur-connexion" class="erreur" role="alert"></p>
+      <button class="btn primaire" type="submit">Se connecter</button>
+    </form>
+  </main>
+
+  <!-- ===================== APPLICATION ===================== -->
+  <div id="appli" hidden>
+    <header class="barre">
+      <button id="btn-menu" class="icone" aria-label="Ouvrir le menu">☰</button>
+      <span class="titre">📚 EduVault</span>
+      <span class="espace"></span>
+      <span id="info-user" class="doux petit info-user"></span>
+      <button id="btn-theme" class="icone" aria-label="Changer de thème">🌓</button>
+      <button id="btn-deconnexion" class="btn">Déconnexion</button>
+    </header>
+
+    <div class="corps">
+      <!-- Barre latérale : arbre des dossiers -->
+      <aside id="barre-laterale" class="laterale">
+        <nav id="arbre"></nav>
+      </aside>
+      <div id="voile" class="voile" hidden></div>
+
+      <!-- Contenu : outils admin, fil d'Ariane, dossiers et fichiers -->
+      <section class="contenu">
+        <div id="outils-admin" class="outils" hidden>
+          <button id="btn-nouveau-dossier" class="btn">➕ Dossier</button>
+          <button id="btn-importer" class="btn">⬆️ Importer</button>
+          <button id="btn-acces" class="btn">👥 Accès</button>
+          <span id="etat-import" class="doux petit"></span>
+          <input id="champ-fichiers" type="file" multiple accept="application/pdf,image/*" hidden>
+        </div>
+        <nav id="fil" class="fil"></nav>
+        <div id="liste"></div>
+      </section>
+    </div>
+  </div>
+
+  <!-- ===================== VISIONNEUSE (lecture seule) ===================== -->
+  <div id="visionneuse" class="visionneuse" hidden>
+    <div class="vis-barre">
+      <button id="vis-fermer" class="btn">← Retour</button>
+      <span id="vis-titre" class="vis-titre"></span>
+    </div>
+    <div id="vis-zone" class="vis-zone"></div>
+    <!-- Filigrane dynamique : e-mail + date/heure, répété sur tout l'écran -->
+    <div id="filigrane" class="filigrane"></div>
+  </div>
+
+  <!-- ===================== MODALE : GESTION DES ACCÈS (admin) ===================== -->
+  <div id="modal-acces" class="modal" hidden>
+    <div class="modal-boite">
+      <div class="modal-tete">
+        <h2>Gérer les accès</h2>
+        <button id="acces-fermer" class="icone" aria-label="Fermer">✕</button>
+      </div>
+      <p class="doux petit">
+        Pour créer un compte : Supabase → Authentication → Users → Add user.
+        Il apparaîtra ici automatiquement.
+      </p>
+      <label>Utilisateur
+        <select id="acces-user"></select>
+      </label>
+      <p class="doux petit">
+        Coche les dossiers que cette personne peut lire
+        (l'accès à un dossier donne aussi accès à ses sous-dossiers).
+      </p>
+      <div id="acces-liste" class="acces-liste"></div>
+    </div>
+  </div>
+
+  <!-- Si l'application ne démarre pas au bout de 8 s, on affiche une aide -->
+  <script>
+    setTimeout(function () {
+      var c = document.getElementById("chargement");
+      if (c && !c.hidden) {
+        c.textContent = "Impossible de démarrer l'application. Vérifie le fichier config.js et ta connexion internet.";
+      }
+    }, 8000);
+  </script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

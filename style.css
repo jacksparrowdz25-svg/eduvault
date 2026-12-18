@@ -1,0 +1,179 @@
+/* =====================================================================
+   EduVault - styles (thème clair / sombre, responsive téléphone + PC)
+   ===================================================================== */
+
+:root {
+  --bg: #f6f8fc;
+  --surface: #ffffff;
+  --texte: #1f2937;
+  --doux: #5f6b7a;
+  --bord: #e1e6ee;
+  --primaire: #1a73e8;
+  --primaire-texte: #ffffff;
+  --survol: #eaf1fd;
+  --danger: #d93025;
+  --ombre: 0 1px 3px rgba(0, 0, 0, .12);
+}
+:root[data-theme="dark"] {
+  --bg: #12161c;
+  --surface: #1b212a;
+  --texte: #e6e9ee;
+  --doux: #9aa6b5;
+  --bord: #2b3440;
+  --primaire: #6ea8fe;
+  --primaire-texte: #0b1220;
+  --survol: #232c38;
+  --danger: #f28b82;
+  --ombre: 0 1px 3px rgba(0, 0, 0, .5);
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html, body { margin: 0; height: 100%; }
+body {
+  background: var(--bg);
+  color: var(--texte);
+  font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  /* Anti-copie : pas de sélection de texte ni de menu "appui long" */
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+input, textarea, select { -webkit-user-select: text; user-select: text; }
+img, canvas { -webkit-user-drag: none; }
+
+.doux { color: var(--doux); }
+.petit { font-size: .85rem; }
+.espace { flex: 1; }
+.chargement { text-align: center; margin: 40vh 1rem 0; color: var(--doux); }
+
+/* ---------- Boutons ---------- */
+.btn, .icone, .lien, .noeud, .carte-corps {
+  font: inherit; color: inherit; cursor: pointer;
+}
+.btn {
+  background: var(--surface); border: 1px solid var(--bord); border-radius: 8px;
+  padding: .5rem .8rem;
+}
+.btn:hover { background: var(--survol); }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+.btn.primaire { background: var(--primaire); color: var(--primaire-texte); border-color: var(--primaire); font-weight: 600; }
+.icone { background: none; border: 0; border-radius: 8px; padding: .4rem .6rem; font-size: 1.2rem; }
+.icone:hover { background: var(--survol); }
+.icone.petit { font-size: .95rem; padding: .2rem .4rem; }
+.lien { background: none; border: 0; padding: 0; color: var(--primaire); }
+.lien:hover { text-decoration: underline; }
+
+/* ---------- Connexion ---------- */
+.connexion { min-height: 100vh; display: grid; place-items: center; padding: 1rem; }
+.carte-connexion {
+  width: 100%; max-width: 380px; background: var(--surface); border: 1px solid var(--bord);
+  border-radius: 16px; padding: 1.8rem; box-shadow: var(--ombre); text-align: center;
+}
+.carte-connexion h1 { margin: .2rem 0; }
+.carte-connexion .logo { font-size: 2.6rem; }
+.carte-connexion label { display: block; text-align: left; margin-top: 1rem; font-size: .9rem; color: var(--doux); }
+.carte-connexion button { width: 100%; margin-top: 1rem; padding: .7rem; }
+.erreur { color: var(--danger); min-height: 1.3em; margin: .6rem 0 0; font-size: .9rem; }
+input, select {
+  width: 100%; margin-top: .3rem; padding: .65rem .7rem; font: inherit; color: var(--texte);
+  background: var(--bg); border: 1px solid var(--bord); border-radius: 8px;
+}
+input:focus, select:focus { outline: 2px solid var(--primaire); outline-offset: 0; }
+input[type="checkbox"] { width: auto; margin: 0 .4rem 0 0; }
+
+/* ---------- Barre du haut ---------- */
+.barre {
+  position: sticky; top: 0; z-index: 20; height: 56px; display: flex; align-items: center; gap: .5rem;
+  padding: 0 .75rem; background: var(--surface); border-bottom: 1px solid var(--bord);
+}
+.barre .titre { font-weight: 700; }
+.info-user { max-width: 30vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#btn-menu { display: none; }
+
+/* ---------- Corps : barre latérale + contenu ---------- */
+.corps { display: flex; min-height: calc(100vh - 56px); }
+.laterale {
+  width: 280px; flex-shrink: 0; background: var(--surface); border-right: 1px solid var(--bord);
+  padding: .6rem; overflow-y: auto; height: calc(100vh - 56px); position: sticky; top: 56px;
+}
+.noeud {
+  display: block; width: 100%; text-align: left; background: none; border: 0; border-radius: 8px;
+  padding: .5rem .75rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.noeud:hover { background: var(--survol); }
+.noeud.actif { background: var(--survol); color: var(--primaire); font-weight: 600; }
+.contenu { flex: 1; min-width: 0; padding: 1rem; }
+
+.outils { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-bottom: 1rem; }
+.fil { margin-bottom: 1rem; color: var(--doux); }
+.section { font-size: .9rem; font-weight: 600; color: var(--doux); margin: 1.2rem 0 .6rem; }
+.vide { text-align: center; margin-top: 3rem; }
+
+/* ---------- Cartes dossiers / fichiers ---------- */
+.grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: .75rem; }
+.carte {
+  position: relative; background: var(--surface); border: 1px solid var(--bord); border-radius: 12px;
+  box-shadow: var(--ombre);
+}
+.carte:hover { border-color: var(--primaire); }
+.carte-corps {
+  display: flex; flex-direction: column; align-items: flex-start; gap: .2rem; width: 100%;
+  background: none; border: 0; padding: 1rem; text-align: left;
+}
+.carte .ico { font-size: 1.8rem; }
+.carte .nom { font-weight: 600; word-break: break-word; }
+.carte .meta { font-size: .8rem; color: var(--doux); }
+.carte .actions { position: absolute; top: .25rem; right: .25rem; display: flex; }
+
+/* ---------- Visionneuse ---------- */
+.visionneuse { position: fixed; inset: 0; z-index: 50; background: var(--bg); display: flex; flex-direction: column; }
+.vis-barre {
+  height: 56px; flex-shrink: 0; display: flex; align-items: center; gap: .75rem; padding: 0 .75rem;
+  background: var(--surface); border-bottom: 1px solid var(--bord);
+}
+.vis-titre { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.vis-zone { flex: 1; overflow: auto; padding: 12px 8px 40px; text-align: center; }
+.vis-zone canvas {
+  display: block; margin: 0 auto 12px; max-width: 100%; background: #fff; box-shadow: var(--ombre);
+  pointer-events: none;
+}
+.vis-zone .message { margin-top: 3rem; color: var(--doux); }
+.filigrane {
+  position: absolute; inset: 0; z-index: 60; pointer-events: none; background-repeat: repeat;
+}
+/* Contenu masqué quand la fenêtre perd le focus (dissuade certaines captures) */
+.visionneuse.masque .vis-zone { visibility: hidden; }
+
+/* ---------- Fenêtre modale (accès) ---------- */
+.modal { position: fixed; inset: 0; z-index: 70; background: rgba(0, 0, 0, .5); display: grid; place-items: center; padding: 1rem; }
+.modal-boite {
+  width: 100%; max-width: 520px; max-height: 90vh; overflow: auto; background: var(--surface);
+  border-radius: 16px; padding: 1.2rem; border: 1px solid var(--bord);
+}
+.modal-tete { display: flex; justify-content: space-between; align-items: center; }
+.modal-tete h2 { margin: 0; font-size: 1.2rem; }
+.acces-liste { margin-top: .5rem; max-height: 45vh; overflow: auto; border: 1px solid var(--bord); border-radius: 8px; padding: .4rem; }
+.ligne-acces { display: flex; align-items: center; padding: .45rem .4rem; border-radius: 6px; cursor: pointer; }
+.ligne-acces:hover { background: var(--survol); }
+
+/* ---------- Téléphone : barre latérale en tiroir ---------- */
+@media (max-width: 800px) {
+  #btn-menu { display: inline-block; }
+  .info-user { display: none; }
+  .laterale {
+    position: fixed; top: 56px; left: 0; bottom: 0; height: auto; z-index: 30;
+    transform: translateX(-100%); transition: transform .2s;
+  }
+  .laterale.ouverte { transform: translateX(0); }
+  .voile { position: fixed; inset: 56px 0 0 0; z-index: 25; background: rgba(0, 0, 0, .4); }
+  .contenu { padding: .75rem; }
+  .grille { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+}
+
+/* ---------- Impression désactivée ---------- */
+@media print {
+  body * { display: none !important; }
+  body::after { content: "Impression désactivée"; display: block; padding: 2rem; font-size: 2rem; }
+}
